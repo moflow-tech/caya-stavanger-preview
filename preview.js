@@ -13,7 +13,7 @@ async function openPreview() {
   }
   const raw = Uint8Array.from(atob(secret.replace(/-/g,'+').replace(/_/g,'/')+'='), c => c.charCodeAt(0));
   const key = await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-  const response = await fetch('./preview.bin?v=2',{credentials:'omit'});
+  const response = await fetch('./preview.bin?v=3',{credentials:'omit'});
   if (!response.ok) throw Error();
   const data = new Uint8Array(await response.arrayBuffer());
   const clear = await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.subarray(12));
